@@ -1,5 +1,7 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+The default starter page has been replaced with a custom HTML template (`plantilla/code.html`) adapted for the Grupo Jooz marketing site. Tailwind configuration and fonts were updated accordingly.
+
 ## Getting Started
 
 First, run the development server:
