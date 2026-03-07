@@ -31,31 +31,47 @@ export default function Home() {
     setSubmitMessage('');
 
     try {
-      // Simular envío del formulario
-      await new Promise(resolve => setTimeout(resolve, 2000));
+      // Validación de campos requeridos
+      if (!formData.name || !formData.email || !formData.phone || !formData.projectType || !formData.description) {
+        setSubmitMessage('Por favor, completa todos los campos obligatorios.');
+        return;
+      }
 
-      // Aquí normalmente enviarías los datos a tu backend
-      console.log('Formulario enviado:', formData);
-
-      setSubmitMessage('¡Formulario enviado exitosamente! Nos pondremos en contacto contigo pronto.');
-      setFormData({
-        name: '',
-        email: '',
-        phone: '',
-        company: '',
-        projectType: '',
-        budget: '',
-        description: ''
+      // Enviar datos al backend
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData),
       });
 
-      // Cerrar modal después de 3 segundos
-      setTimeout(() => {
-        setIsModalOpen(false);
-        setSubmitMessage('');
-      }, 3000);
+      const result = await response.json();
+
+      if (response.ok && result.success) {
+        setSubmitMessage('¡Formulario enviado exitosamente! Nos pondremos en contacto contigo pronto.');
+        setFormData({
+          name: '',
+          email: '',
+          phone: '',
+          company: '',
+          projectType: '',
+          budget: '',
+          description: ''
+        });
+
+        // Cerrar modal después de 3 segundos
+        setTimeout(() => {
+          setIsModalOpen(false);
+          setSubmitMessage('');
+        }, 3000);
+      } else {
+        setSubmitMessage(result.error || 'Hubo un error al enviar el formulario. Por favor, intenta de nuevo.');
+      }
 
     } catch (error) {
-      setSubmitMessage('Hubo un error al enviar el formulario. Por favor, intenta de nuevo.');
+      console.error('Error al enviar formulario:', error);
+      setSubmitMessage('Hubo un error de conexión. Por favor, intenta de nuevo.');
     } finally {
       setIsSubmitting(false);
     }
@@ -548,37 +564,19 @@ export default function Home() {
             </button>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+
             {/* Project 1 */}
-            <div className="group relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-surface-dark border border-border-dark">
-              <img className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110 opacity-70 group-hover:opacity-40" data-alt="Dashboard interface on a laptop screen with data charts" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAYlHhNXq_fDKgc0bduXfKLO0vv94OVo9ZnFq2s8G47otnRKqmTMzF8snU_1F6MxYtcAx9SzmtuezinJEj6uwhTYx24VZZgGvpx9oPzCwyJuitMhNNP3rjemiOAcM4NI3H9IkIO_Q0R5mvWhplYQHubczciZ4bXdhnOKUjInjW_8DB77k5b63XJaNA4oI7E2LtXIQ3VSWgxJTWVz-XUvWZ9YmOnY9FhO9jX-1MQVLDFsi7NLh0Uk0249dFOTqilYjoJ5vkg5YUrPQ" />
+            <div className="group relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-surface-dark border border-border-dark cursor-pointer" onClick={() => window.open('https://web-am.vercel.app/', '_blank')}>
+              <img className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110 opacity-70 group-hover:opacity-40" data-alt="Miranda Conectada app interface" src="/miranda_Conectada.png" />
               <div className="absolute inset-0 bg-gradient-to-t from-background-dark via-transparent to-transparent opacity-90"></div>
               <div className="absolute bottom-0 left-0 w-full p-6 translate-y-2 transition-transform duration-300 group-hover:translate-y-0">
-                <p className="text-secondary text-sm font-bold mb-1">Fintech</p>
-                <h3 className="text-2xl font-bold text-white mb-2">Plataforma de Pagos</h3>
-                <p className="text-slate-300 text-sm line-clamp-2 mb-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">Sistema de gestión financiera con integración bancaria en tiempo real.</p>
-                <a className="inline-flex items-center text-white hover:text-primary font-medium text-sm" href="#">Ver Caso <span className="material-symbols-outlined text-sm ml-1">arrow_outward</span></a>
-              </div>
-            </div>
-            {/* Project 2 */}
-            <div className="group relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-surface-dark border border-border-dark">
-              <img className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110 opacity-70 group-hover:opacity-40" data-alt="Data visualization dashboard with dark theme" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQ5dpaOPC5iLiUz6y5XBiDFA4yL8oZqeKFE4z_tCNPTzH4JLI2juFRFM7752Zbc96YJk5DYaaXzAEDIiotaTeDHKOTrONCLPcWpGtWEhwVsjuaAwMd_aB9TnOqOl8pWHDVGy_IdkY7Ku5f314FhLJKH_UbDMfShg16oSsGFdlKWozUj2Wj_IvLdqg8olAb7224L_hgqzGNMMxgAAUhPKNGZMrsJTZ8wA7IKwBtyvhKWKUM6yLQ2RlEG5nX2BjjdEQy2LVnVj0qRL4" />
-              <div className="absolute inset-0 bg-gradient-to-t from-background-dark via-transparent to-transparent opacity-90"></div>
-              <div className="absolute bottom-0 left-0 w-full p-6 translate-y-2 transition-transform duration-300 group-hover:translate-y-0">
-                <p className="text-secondary text-sm font-bold mb-1">SaaS</p>
-                <h3 className="text-2xl font-bold text-white mb-2">Analytics Dashboard</h3>
-                <p className="text-slate-300 text-sm line-clamp-2 mb-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">Panel de control administrativo para métricas empresariales avanzadas.</p>
-                <a className="inline-flex items-center text-white hover:text-primary font-medium text-sm" href="#">Ver Caso <span className="material-symbols-outlined text-sm ml-1">arrow_outward</span></a>
-              </div>
-            </div>
-            {/* Project 3 */}
-            <div className="group relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-surface-dark border border-border-dark">
-              <img className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110 opacity-70 group-hover:opacity-40" data-alt="Smartphone displaying a modern mobile app interface" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA65zoym77zv7Udxuq8QBy3YNLQ1_mBDWY81X6UdEaw_ij1zG68mjiyPKEdNlsU0FhdJ5P3Mx0m_4aL8n9P0mGwPPIvniZiDKRjvVoq5DwIDYI0elz3KCICs5zvLwkZK88HBpWt8KzrbwiAGMa6vjW7RJdKCjKZhNbzQbVBhvb3hpSAxHb6WIK1Sk3snTGosr7X14sg713I5z_c77-5KMpBXhdfr9h0O7FQUaiKyLcxf5NGxcnyfWq2ng_W5dc0n5IBOeotA1bF2N4" />
-              <div className="absolute inset-0 bg-gradient-to-t from-background-dark via-transparent to-transparent opacity-90"></div>
-              <div className="absolute bottom-0 left-0 w-full p-6 translate-y-2 transition-transform duration-300 group-hover:translate-y-0">
-                <p className="text-secondary text-sm font-bold mb-1">Mobile App</p>
-                <h3 className="text-2xl font-bold text-white mb-2">Delivery Express</h3>
-                <p className="text-slate-300 text-sm line-clamp-2 mb-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">Aplicación móvil nativa para logística de última milla y rastreo GPS.</p>
-                <a className="inline-flex items-center text-white hover:text-primary font-medium text-sm" href="#">Ver Caso <span className="material-symbols-outlined text-sm ml-1">arrow_outward</span></a>
+                <p className="text-secondary text-sm font-bold mb-1">Gobierno</p>
+                <h3 className="text-2xl font-bold text-white mb-2">Miranda Conectada</h3>
+                <p className="text-slate-300 text-sm line-clamp-2 mb-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">Plataforma integral diseñada para modernizar la gestión pública y la interacción ciudadana.</p>
+                <a className="inline-flex items-center text-white hover:text-primary font-medium text-sm" href="#" onClick={(e) => { e.preventDefault(); window.open('https://web-am.vercel.app/', '_blank'); }}>
+                  Ver Proyecto <span className="material-symbols-outlined text-sm ml-1">arrow_outward</span>
+                </a>
               </div>
             </div>
           </div>
