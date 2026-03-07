@@ -339,9 +339,9 @@ export default function Home() {
             >
               Comenzar Ahora
             </button>
-            <button className="h-12 w-full sm:w-auto min-w-[160px] rounded-lg border border-slate-600 bg-transparent px-6 font-bold text-white hover:bg-white/5 transition-colors">
+            {/*<button className="h-12 w-full sm:w-auto min-w-[160px] rounded-lg border border-slate-600 bg-transparent px-6 font-bold text-white hover:bg-white/5 transition-colors">
               Ver Portafolio
-            </button>
+            </button>*/}
           </div>
         </div>
       </section>
