@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 
 export default function Home() {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isProfileModalOpen, setIsProfileModalOpen] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -452,7 +453,7 @@ export default function Home() {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto">
             {/* Profile Card 1 */}
-            <div className="flex flex-col md:flex-row overflow-hidden rounded-2xl bg-surface-dark border border-border-dark shadow-2xl">
+            <div className="flex flex-col md:flex-row overflow-hidden rounded-2xl bg-surface-dark border border-border-dark shadow-2xl cursor-pointer" onClick={() => setIsProfileModalOpen(true)}>
               <div className="w-full md:w-2/5 relative h-80 md:h-auto">
                 <img
                   className="absolute inset-0 h-full w-full object-cover"
@@ -460,6 +461,12 @@ export default function Home() {
                   src="/jesus_ororpeza.png"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-surface-dark to-transparent md:bg-gradient-to-r"></div>
+                <div className="absolute bottom-4 left-4">
+                  <span className="inline-flex items-center gap-2 px-3 py-1 bg-primary/20 text-primary rounded-full text-sm font-medium">
+                    <span className="material-symbols-outlined text-xs">visibility</span>
+                    Ver CV
+                  </span>
+                </div>
               </div>
               <div className="w-full md:w-3/5 p-8 flex flex-col justify-center">
                 <div className="flex items-center gap-2 mb-2">
@@ -577,6 +584,181 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* Profile Modal */}
+      {typeof window !== 'undefined' && isProfileModalOpen && (
+        <div className="fixed inset-0 z-50 overflow-y-auto" aria-labelledby="profile-modal-title" role="dialog" aria-modal="true">
+          <div className="flex min-h-screen items-center justify-center px-4 pb-20 pt-4 text-center sm:block sm:p-0">
+            <div className="fixed inset-0 bg-gray-900 bg-opacity-75 transition-opacity" aria-hidden="true" onClick={() => setIsProfileModalOpen(false)}></div>
+            <span className="hidden sm:inline-block sm:h-screen sm:align-middle" aria-hidden="true">&#8203;</span>
+            <div className="relative inline-block transform overflow-hidden rounded-2xl bg-surface-dark text-left align-bottom shadow-xl transition-all sm:my-8 sm:w-full sm:max-w-4xl sm:align-middle border border-border-dark">
+              <div className="bg-surface-dark px-6 pb-6 pt-6">
+                <div className="flex items-start justify-between mb-6">
+                  <div className="flex items-center gap-4">
+                    <div className="flex size-16 items-center justify-center rounded-full bg-primary/20 text-primary">
+                      <img src="/jesus_ororpeza.png" alt="Jesús Oropeza" className="h-14 w-14 rounded-full object-cover" />
+                    </div>
+                    <div>
+                      <h3 className="text-2xl font-bold text-white" id="profile-modal-title">Jesús Oropeza</h3>
+                      <p className="text-primary font-medium">Analista de Sistemas & Desarrollador Backend</p>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    className="text-slate-400 hover:text-white transition-colors"
+                    onClick={() => setIsProfileModalOpen(false)}
+                  >
+                    <span className="material-symbols-outlined">close</span>
+                  </button>
+                </div>
+
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                  {/* Left Column - Professional Info */}
+                  <div className="space-y-6">
+                    <div>
+                      <h4 className="text-lg font-semibold text-white mb-3">Sobre Mí</h4>
+                      <p className="text-slate-300 leading-relaxed">
+                        Analista de Sistemas con más de 10 años de experiencia en administración de infraestructura IT y desarrollo backend.
+                        Especialista en arquitectura de sistemas escalables, administración de servidores Linux y optimización de procesos mediante tecnología de punta.
+                      </p>
+                    </div>
+
+                    <div>
+                      <h4 className="text-lg font-semibold text-white mb-3">Especialidades Técnicas</h4>
+                      <div className="grid grid-cols-2 gap-3">
+                        <div className="flex items-center gap-2 rounded-full border border-border-dark bg-background-dark px-3 py-2 text-sm text-slate-300">
+                          <span className="material-symbols-outlined text-base text-primary">database</span> Backend
+                        </div>
+                        <div className="flex items-center gap-2 rounded-full border border-border-dark bg-background-dark px-3 py-2 text-sm text-slate-300">
+                          <span className="material-symbols-outlined text-base text-primary">terminal</span> Linux
+                        </div>
+                        <div className="flex items-center gap-2 rounded-full border border-border-dark bg-background-dark px-3 py-2 text-sm text-slate-300">
+                          <span className="material-symbols-outlined text-base text-primary">deployed_code</span> Scalable Arch
+                        </div>
+                        <div className="flex items-center gap-2 rounded-full border border-border-dark bg-background-dark px-3 py-2 text-sm text-slate-300">
+                          <span className="material-symbols-outlined text-base text-primary">cloud</span> Cloud Services
+                        </div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <h4 className="text-lg font-semibold text-white mb-3">Experiencia</h4>
+                      <div className="space-y-3">
+                        <div className="border-l-2 border-primary pl-4">
+                          <h5 className="font-medium text-white">Analista de Sistemas</h5>
+                          <p className="text-slate-400 text-sm">10+ años de experiencia</p>
+                        </div>
+                        <div className="border-l-2 border-secondary pl-4">
+                          <h5 className="font-medium text-white">Infraestructura IT</h5>
+                          <p className="text-slate-400 text-sm">Administración y optimización</p>
+                        </div>
+                        <div className="border-l-2 border-purple-400 pl-4">
+                          <h5 className="font-medium text-white">Desarrollo Backend</h5>
+                          <p className="text-slate-400 text-sm">Soluciones escalables</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Right Column - Technology Carousel */}
+                  <div className="space-y-6">
+                    <div>
+                      <h4 className="text-lg font-semibold text-white mb-4">Tecnologías</h4>
+                      <div className="grid grid-cols-3 gap-4">
+                        {/* Backend Technologies */}
+                        <div className="group bg-background-dark rounded-lg p-4 border border-border-dark hover:border-primary/50 transition-all">
+                          <div className="flex justify-center mb-3">
+                            <span className="text-3xl">⚙️</span>
+                          </div>
+                          <h5 className="font-medium text-white text-center mb-2">Backend</h5>
+                          <div className="space-y-2">
+                            <div className="flex items-center gap-2 text-xs text-slate-400">
+                              <span className="text-primary">•</span> Node.js
+                            </div>
+                            <div className="flex items-center gap-2 text-xs text-slate-400">
+                              <span className="text-primary">•</span> Express
+                            </div>
+                            <div className="flex items-center gap-2 text-xs text-slate-400">
+                              <span className="text-primary">•</span> Databases
+                            </div>
+                          </div>
+                        </div>
+
+                        {/* Cloud & DevOps */}
+                        <div className="group bg-background-dark rounded-lg p-4 border border-border-dark hover:border-primary/50 transition-all">
+                          <div className="flex justify-center mb-3">
+                            <span className="text-3xl">☁️</span>
+                          </div>
+                          <h5 className="font-medium text-white text-center mb-2">Cloud</h5>
+                          <div className="space-y-2">
+                            <div className="flex items-center gap-2 text-xs text-slate-400">
+                              <span className="text-primary">•</span> AWS
+                            </div>
+                            <div className="flex items-center gap-2 text-xs text-slate-400">
+                              <span className="text-primary">•</span> Vercel
+                            </div>
+                            <div className="flex items-center gap-2 text-xs text-slate-400">
+                              <span className="text-primary">•</span> Docker
+                            </div>
+                          </div>
+                        </div>
+
+                        {/* Linux & Infrastructure */}
+                        <div className="group bg-background-dark rounded-lg p-4 border border-border-dark hover:border-primary/50 transition-all">
+                          <div className="flex justify-center mb-3">
+                            <span className="text-3xl">🐧</span>
+                          </div>
+                          <h5 className="font-medium text-white text-center mb-2">Linux</h5>
+                          <div className="space-y-2">
+                            <div className="flex items-center gap-2 text-xs text-slate-400">
+                              <span className="text-primary">•</span> Server Admin
+                            </div>
+                            <div className="flex items-center gap-2 text-xs text-slate-400">
+                              <span className="text-primary">•</span> Shell Scripting
+                            </div>
+                            <div className="flex items-center gap-2 text-xs text-slate-400">
+                              <span className="text-primary">•</span> System Optimization
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <h4 className="text-lg font-semibold text-white mb-4">Proyectos Destacados</h4>
+                      <div className="space-y-3">
+                        <div className="bg-background-dark rounded-lg p-4 border border-border-dark">
+                          <div className="flex items-center justify-between mb-2">
+                            <h5 className="font-medium text-white">Sistema de Gestión Financiera</h5>
+                            <span className="text-xs text-slate-400">Fintech</span>
+                          </div>
+                          <p className="text-slate-400 text-sm">Plataforma con integración bancaria en tiempo real para gestión financiera empresarial.</p>
+                        </div>
+                        <div className="bg-background-dark rounded-lg p-4 border border-border-dark">
+                          <div className="flex items-center justify-between mb-2">
+                            <h5 className="font-medium text-white">Analytics Dashboard</h5>
+                            <span className="text-xs text-slate-400">SaaS</span>
+                          </div>
+                          <p className="text-slate-400 text-sm">Panel de control administrativo para métricas empresariales avanzadas.</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* <div className="flex gap-4 pt-4">
+                      <button className="flex-1 bg-primary text-white font-bold py-3 px-4 rounded-lg hover:bg-primary/90 transition-colors">
+                        Contactar
+                      </button>
+                      <button className="flex-1 border border-border-dark text-white font-bold py-3 px-4 rounded-lg hover:bg-white/5 transition-colors">
+                        Descargar CV
+                      </button> 
+                    </div>*/}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Footer */}
       <footer className="bg-[#130b1a] border-t border-border-dark text-slate-400">
