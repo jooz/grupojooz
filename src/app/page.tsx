@@ -338,7 +338,8 @@ export default function Home() {
             </h2>
             <p className="text-slate-400 max-w-2xl text-lg">
               Más de 10 años creando soluciones tecnológicas de vanguardia,
-              adaptándonos a los cambios del ecosistema digital.
+              adaptándonos a los cambios del ecosistema digital. Comprometidos con
+              la excelencia en cada proyecto.
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -351,8 +352,8 @@ export default function Home() {
                 Experiencia Comprobada
               </h3>
               <p className="text-slate-400">
-                Una trayectoria sólida en el mercado venezolano e internacional,
-                entregando resultados tangibles.
+                Más de 10 años de experiencia en el mercado venezolano e internacional,
+                entregando resultados tangibles y soluciones de alto impacto.
               </p>
             </div>
             {/* Card 2 */}
@@ -365,7 +366,7 @@ export default function Home() {
               </h3>
               <p className="text-slate-400">
                 Especialistas en Full Stack JS. Dominamos el ecosistema moderno:
-                Node.js, Next.js y React.
+                Node.js, Next.js, React y tecnologías de punta para soluciones escalables.
               </p>
             </div>
             {/* Card 3 */}
@@ -376,7 +377,7 @@ export default function Home() {
               <h3 className="mb-2 text-xl font-bold text-white">Arquitectura de Nube</h3>
               <p className="text-slate-400">
                 Despliegue escalable, seguro y de alta disponibilidad con
-                infraestructuras en AWS y Vercel.
+                infraestructuras en AWS, Vercel y servicios cloud modernos.
               </p>
             </div>
           </div>
@@ -390,6 +391,10 @@ export default function Home() {
             <div>
               <span className="text-primary font-bold tracking-wider uppercase text-sm">Servicios Especializados</span>
               <h2 className="text-3xl font-bold text-white sm:text-4xl mt-2">Soluciones Integrales</h2>
+              <p className="text-slate-400 mt-2 max-w-2xl">
+                Transformamos su visión digital con soluciones tecnológicas de vanguardia.
+                Especialistas en desarrollo web, móvil y arquitectura cloud.
+              </p>
             </div>
             <button className="text-white flex items-center gap-2 hover:text-primary transition-colors font-medium">
               Ver todos los servicios <span className="material-symbols-outlined text-sm">arrow_forward</span>
@@ -464,7 +469,7 @@ export default function Home() {
                 <h3 className="text-3xl font-bold text-white mb-1">Jesús Oropeza</h3>
                 <p className="text-primary font-medium mb-6">Desarrollador</p>
                 <p className="text-slate-300 mb-6 leading-relaxed">
-                  Especialista en arquitectura de sistemas escalables y administración de infraestructura IT. Enfocado en la optimización de procesos mediante tecnología de punta y soluciones robustas.
+                  Analista de Sistemas con más de 10 años de experiencia en administración de infraestructura IT y desarrollo backend. Especialista en arquitectura de sistemas escalables, administración de servidores Linux y optimización de procesos mediante tecnología de punta.
                 </p>
                 <div className="flex flex-wrap gap-3">
                   <div className="flex items-center gap-2 rounded-full border border-border-dark bg-background-dark px-4 py-2 text-sm text-slate-300">
@@ -475,6 +480,9 @@ export default function Home() {
                   </div>
                   <div className="flex items-center gap-2 rounded-full border border-border-dark bg-background-dark px-4 py-2 text-sm text-slate-300">
                     <span className="material-symbols-outlined text-base text-primary">deployed_code</span> Scalable Arch
+                  </div>
+                  <div className="flex items-center gap-2 rounded-full border border-border-dark bg-background-dark px-4 py-2 text-sm text-slate-300">
+                    <span className="material-symbols-outlined text-base text-primary">cloud</span> Cloud Services
                   </div>
                 </div>
               </div>
@@ -498,7 +506,7 @@ export default function Home() {
                 <h3 className="text-3xl font-bold text-white mb-1">Ysabel Zarraga</h3>
                 <p className="text-primary font-medium mb-6">Desarrollador</p>
                 <p className="text-slate-300 mb-6 leading-relaxed">
-                  Experto en desarrollo full stack y automatización de procesos DevOps. Apasionado por crear soluciones eficientes y escalables.
+                  Experto en desarrollo full stack y automatización de procesos DevOps. Apasionado por crear soluciones eficientes y escalables. Especialista en integración de tecnologías modernas y optimización de flujos de trabajo.
                 </p>
                 <div className="flex flex-wrap gap-3">
                   <div className="flex items-center gap-2 rounded-full border border-border-dark bg-background-dark px-4 py-2 text-sm text-slate-300">
@@ -509,6 +517,9 @@ export default function Home() {
                   </div>
                   <div className="flex items-center gap-2 rounded-full border border-border-dark bg-background-dark px-4 py-2 text-sm text-slate-300">
                     <span className="material-symbols-outlined text-base text-primary">settings</span> DevOps
+                  </div>
+                  <div className="flex items-center gap-2 rounded-full border border-border-dark bg-background-dark px-4 py-2 text-sm text-slate-300">
+                    <span className="material-symbols-outlined text-base text-primary">integration_instructions</span> API Integration
                   </div>
                 </div>
               </div>
@@ -523,7 +534,7 @@ export default function Home() {
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
             <div>
               <h2 className="text-3xl font-bold text-white sm:text-4xl">Portafolio Reciente</h2>
-              <p className="mt-4 text-slate-400 text-lg">Productos digitales innovadores y SaaS de alto rendimiento.</p>
+              <p className="mt-4 text-slate-400 text-lg">Productos digitales innovadores y SaaS de alto rendimiento. Soluciones tecnológicas que impulsan el crecimiento de nuestros clientes.</p>
             </div>
             <button className="text-white flex items-center gap-2 hover:text-primary transition-colors font-medium">
               Ver todos el portafolio <span className="material-symbols-outlined text-sm">arrow_forward</span>
