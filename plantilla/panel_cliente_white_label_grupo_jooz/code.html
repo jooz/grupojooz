@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tenant Admin Dashboard - Grupo Jooz</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-charcoal": "#1F2937",
+                      "on-secondary-fixed": "#00174b",
+                      "on-primary-fixed-variant": "#6800b4",
+                      "surface-container-low": "#1f1a23",
+                      "on-primary-container": "#e4c5ff",
+                      "secondary-fixed-dim": "#b4c5ff",
+                      "on-primary": "#490080",
+                      "border-muted": "#4B5563",
+                      "on-error-container": "#ffdad6",
+                      "outline": "#988d9f",
+                      "inverse-on-surface": "#342e38",
+                      "tertiary-fixed-dim": "#ffb877",
+                      "on-secondary-fixed-variant": "#003ea8",
+                      "on-primary-fixed": "#2c0051",
+                      "inverse-primary": "#832ad3",
+                      "detail-brushed-silver": "#CBD5E1",
+                      "on-tertiary-fixed-variant": "#6c3a00",
+                      "secondary-fixed": "#dbe1ff",
+                      "on-surface-variant": "#cfc2d6",
+                      "surface-dim": "#16111b",
+                      "surface-container-highest": "#39323d",
+                      "on-tertiary": "#4c2700",
+                      "tertiary-fixed": "#ffdcc1",
+                      "on-secondary-container": "#cdd7ff",
+                      "surface": "#16111b",
+                      "surface-container": "#231e27",
+                      "accent-tech-blue": "#3B82F6",
+                      "surface-container-high": "#2e2832",
+                      "primary-fixed-dim": "#ddb8ff",
+                      "primary-fixed": "#f0dbff",
+                      "background-carbon": "#111827",
+                      "secondary": "#b4c5ff",
+                      "primary-royal": "#7E22CE",
+                      "surface-tint": "#ddb8ff",
+                      "surface-container-lowest": "#110c15",
+                      "tertiary-container": "#864a00",
+                      "surface-variant": "#39323d",
+                      "outline-variant": "#4c4354",
+                      "on-secondary": "#002a78",
+                      "primary": "#ddb8ff",
+                      "error-container": "#93000a",
+                      "on-error": "#690005",
+                      "background": "#16111b",
+                      "ai-glow": "#9333EA",
+                      "primary-container": "#7e22ce",
+                      "on-tertiary-fixed": "#2e1500",
+                      "error": "#ffb4ab",
+                      "tertiary": "#ffb877",
+                      "inverse-surface": "#eadfed",
+                      "surface-bright": "#3d3741",
+                      "on-tertiary-container": "#ffc593",
+                      "on-background": "#eadfed",
+                      "secondary-container": "#0053db",
+                      "on-surface": "#eadfed"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "margin-lg": "64px",
+                      "margin-md": "32px",
+                      "unit": "4px",
+                      "bento-gap": "20px",
+                      "gutter": "24px",
+                      "margin-sm": "16px"
+              },
+              "fontFamily": {
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Inter"
+                      ],
+                      "display-lg": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "headline-lg-mobile": [
+                              "Inter"
+                      ],
+                      "body-sm": [
+                              "Inter"
+                      ],
+                      "label-caps": [
+                              "JetBrains Mono"
+                      ]
+              },
+              "fontSize": {
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.3",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "28px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-caps": [
+                              "12px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        body {
+            background-color: #111827; /* background-carbon */
+            color: #eadfed; /* on-surface */
+        }
+        /* Custom scrollbar for dark tech aesthetic */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #111827; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4B5563; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #CBD5E1; 
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md antialiased min-h-screen flex">
+<!-- SideNavBar -->
+<nav class="fixed left-0 top-0 h-full w-[280px] bg-surface-container-low dark:bg-surface-container-low border-r border-outline-variant/20 flex flex-col py-margin-sm space-y-2 z-40 hidden md:flex">
+<!-- Header -->
+<div class="px-4 pb-6 border-b border-outline-variant/20 mb-4">
+<div class="flex items-center gap-3 mb-2">
+<div class="w-10 h-10 rounded-full bg-surface-charcoal border border-border-muted flex items-center justify-center overflow-hidden">
+<!-- Placeholder for Tenant Logo -->
+<span class="material-symbols-outlined text-primary-royal" style="font-variation-settings: 'FILL' 1;">account_balance</span>
+</div>
+<div>
+<h1 class="text-headline-sm font-headline-sm font-bold text-primary">Admin Central</h1>
+<p class="font-label-caps text-label-caps text-on-surface-variant">Infrastructure Layer</p>
+</div>
+</div>
+<div class="mt-4 px-3 py-1.5 bg-surface-charcoal border border-border-muted rounded-full flex items-center gap-2 w-max">
+<span class="w-2 h-2 rounded-full bg-accent-tech-blue animate-pulse"></span>
+<span class="font-label-caps text-label-caps text-accent-tech-blue">System Status: Active</span>
+</div>
+</div>
+<!-- Navigation Links -->
+<div class="flex-1 overflow-y-auto px-2 space-y-1">
+<a class="flex items-center gap-3 bg-primary-container/20 text-primary border-r-4 border-primary-royal px-4 py-3 rounded-r-full active:scale-98 duration-150" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-caps text-label-caps">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 hover:text-on-surface hover:bg-surface-container-highest/40 hover:bg-surface-container-high transition-all active:scale-98 duration-150 rounded-r-full" href="#">
+<span class="material-symbols-outlined">monitoring</span>
+<span class="font-label-caps text-label-caps">Analytics</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 hover:text-on-surface hover:bg-surface-container-highest/40 hover:bg-surface-container-high transition-all active:scale-98 duration-150 rounded-r-full" href="#">
+<span class="material-symbols-outlined">psychology</span>
+<span class="font-label-caps text-label-caps">IA Governance</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 hover:text-on-surface hover:bg-surface-container-highest/40 hover:bg-surface-container-high transition-all active:scale-98 duration-150 rounded-r-full" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-caps text-label-caps">Financials</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 hover:text-on-surface hover:bg-surface-container-highest/40 hover:bg-surface-container-high transition-all active:scale-98 duration-150 rounded-r-full" href="#">
+<span class="material-symbols-outlined">history_edu</span>
+<span class="font-label-caps text-label-caps">Audit Logs</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 hover:text-on-surface hover:bg-surface-container-highest/40 hover:bg-surface-container-high transition-all active:scale-98 duration-150 rounded-r-full" href="#">
+<span class="material-symbols-outlined">admin_panel_settings</span>
+<span class="font-label-caps text-label-caps">Settings</span>
+</a>
+</div>
+<!-- Footer Links -->
+<div class="px-2 pt-4 border-t border-outline-variant/20 mt-auto">
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 hover:text-on-surface hover:bg-surface-container-highest/40 hover:bg-surface-container-high transition-all active:scale-98 duration-150 rounded-r-full" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="font-label-caps text-label-caps">Documentation</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 hover:text-on-surface hover:bg-surface-container-highest/40 hover:bg-surface-container-high transition-all active:scale-98 duration-150 rounded-r-full" href="#">
+<span class="material-symbols-outlined">contact_support</span>
+<span class="font-label-caps text-label-caps">Support</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-[280px] min-h-screen flex flex-col relative">
+<!-- TopAppBar (Mobile Only - usually, but adapting for context if needed, suppressing for focused app view as per intent rules, but keeping a minimalist header for settings context) -->
+<header class="flex justify-between items-center h-16 px-gutter w-full sticky top-0 z-30 bg-surface-container-lowest dark:bg-surface-container-lowest border-b border-outline-variant/30 backdrop-blur-md shadow-sm md:hidden">
+<div class="text-headline-md font-headline-md font-bold text-detail-brushed-silver tracking-tight">Grupo Jooz</div>
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</header>
+<!-- Main Dashboard Content - Bento Grid Layout -->
+<div class="flex-1 p-margin-sm md:p-gutter xl:p-margin-md max-w-[1600px] mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-bento-gap">
+<!-- Page Title -->
+<div class="col-span-1 lg:col-span-12 mb-4">
+<h2 class="font-display-lg text-display-lg text-on-surface">IA Governance Engine</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-2">White-Label RAG Engine &amp; Knowledge Base Management</p>
+</div>
+<!-- Left Column: Tenant Settings & Dropzone -->
+<div class="col-span-1 lg:col-span-4 flex flex-col gap-bento-gap">
+<!-- White-Label Configuration Card -->
+<div class="bg-surface-charcoal border border-border-muted rounded-xl p-6 shadow-sm hover:border-accent-tech-blue/50 transition-colors duration-300 relative overflow-hidden group">
+<div class="absolute inset-0 bg-gradient-to-br from-primary-royal/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<h3 class="font-headline-md text-headline-md text-on-surface flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined text-primary-royal">branding_watermark</span>
+                        Tenant Branding
+                    </h3>
+<div class="space-y-5">
+<!-- Logo Upload -->
+<div>
+<label class="font-label-caps text-label-caps text-detail-brushed-silver block mb-2">Platform Logo</label>
+<div class="flex items-center gap-4">
+<div class="w-16 h-16 rounded-lg border border-border-muted bg-surface flex items-center justify-center overflow-hidden">
+<span class="material-symbols-outlined text-on-surface-variant text-3xl">image</span>
+</div>
+<button class="px-4 py-2 bg-transparent border border-detail-brushed-silver text-detail-brushed-silver rounded hover:bg-surface-container-high transition-colors font-label-caps text-label-caps">
+                                    Upload New
+                                </button>
+</div>
+</div>
+<!-- Color Config -->
+<div>
+<label class="font-label-caps text-label-caps text-detail-brushed-silver block mb-2">Primary Accent Color</label>
+<div class="flex items-center gap-3">
+<input class="w-10 h-10 rounded border border-border-muted bg-surface cursor-pointer" type="color" value="#3B82F6"/>
+<input class="bg-surface border border-border-muted rounded px-3 py-2 font-label-caps text-label-caps text-on-surface w-full focus:outline-none focus:border-accent-tech-blue focus:ring-1 focus:ring-accent-tech-blue" type="text" value="#3B82F6"/>
+</div>
+</div>
+<button class="w-full py-3 mt-2 bg-primary-royal text-white font-label-caps text-label-caps rounded shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] hover:bg-inverse-primary transition-colors flex justify-center items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">save</span>
+                            Apply Configuration
+                        </button>
+</div>
+</div>
+<!-- RAG Dropzone Card -->
+<div class="bg-surface-charcoal border border-border-muted rounded-xl p-6 shadow-sm flex-1 flex flex-col hover:border-accent-tech-blue/50 transition-colors duration-300">
+<h3 class="font-headline-md text-headline-md text-on-surface flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-accent-tech-blue">source</span>
+                        Knowledge Base Ingestion
+                    </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-6">Upload PDFs, Gacetas, or text documents to train the RAG model.</p>
+<!-- Dropzone Area -->
+<div class="flex-1 border-2 border-dashed border-border-muted rounded-xl bg-surface-container/50 flex flex-col items-center justify-center p-8 hover:border-accent-tech-blue/80 hover:bg-surface-container transition-all cursor-pointer group">
+<div class="w-16 h-16 rounded-full bg-surface-charcoal border border-border-muted flex items-center justify-center mb-4 group-hover:shadow-[0_0_15px_rgba(59,130,246,0.3)] transition-shadow">
+<span class="material-symbols-outlined text-4xl text-detail-brushed-silver group-hover:text-accent-tech-blue transition-colors">cloud_upload</span>
+</div>
+<p class="font-headline-md text-headline-md text-on-surface text-center mb-2">Drag &amp; Drop Files Here</p>
+<p class="font-body-sm text-body-sm text-detail-brushed-silver text-center">or click to browse local files</p>
+<div class="mt-6 flex gap-2">
+<span class="px-2 py-1 bg-surface border border-border-muted rounded font-label-caps text-[10px] text-on-surface-variant">.PDF</span>
+<span class="px-2 py-1 bg-surface border border-border-muted rounded font-label-caps text-[10px] text-on-surface-variant">.TXT</span>
+<span class="px-2 py-1 bg-surface border border-border-muted rounded font-label-caps text-[10px] text-on-surface-variant">.DOCX</span>
+</div>
+</div>
+<!-- Upload Status Indicator (Simulated Active) -->
+<div class="mt-6 p-4 rounded-lg bg-surface border-l-2 border-accent-tech-blue">
+<div class="flex justify-between items-center mb-2">
+<span class="font-label-caps text-label-caps text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-accent-tech-blue animate-spin">sync</span>
+                                Processing: Gaceta_Oficial_2024.pdf
+                            </span>
+<span class="font-label-caps text-label-caps text-accent-tech-blue">78%</span>
+</div>
+<div class="w-full h-1.5 bg-surface-charcoal rounded-full overflow-hidden">
+<div class="h-full bg-accent-tech-blue w-[78%]"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: RAG Chat Interface -->
+<div class="col-span-1 lg:col-span-8 flex flex-col">
+<div class="bg-surface-charcoal border border-border-muted rounded-xl shadow-sm flex flex-col h-full overflow-hidden relative">
+<!-- Subtle top rim light -->
+<div class="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-detail-brushed-silver/20 to-transparent"></div>
+<!-- Chat Header -->
+<div class="px-6 py-4 border-b border-border-muted bg-surface-container-lowest/50 flex justify-between items-center">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-primary-royal/20 border border-primary-royal/50 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary-royal text-[18px]" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+</div>
+<div>
+<h3 class="font-headline-md text-[18px] text-on-surface">Legal AI Assistant</h3>
+<p class="font-label-caps text-[10px] text-accent-tech-blue">Model: GPT-4-Turbo-Juris</p>
+</div>
+</div>
+<button class="text-on-surface-variant hover:text-on-surface">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<!-- Chat Transcript Area -->
+<div class="flex-1 overflow-y-auto p-6 space-y-8 bg-surface/30">
+<!-- User Message -->
+<div class="flex gap-4 max-w-[85%] ml-auto justify-end">
+<div class="bg-surface border border-border-muted rounded-2xl rounded-tr-sm px-5 py-3 shadow-sm">
+<p class="font-body-md text-body-md text-on-surface">¿Cuáles son las sanciones estipuladas por incumplimiento de la norma ambiental según la última gaceta?</p>
+</div>
+<div class="w-8 h-8 rounded-full bg-surface-container-high border border-border-muted flex-shrink-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant text-[16px]">person</span>
+</div>
+</div>
+<!-- AI Response (Vercel Style) -->
+<div class="flex gap-4 max-w-[90%]">
+<div class="w-8 h-8 rounded bg-primary-royal border border-primary-royal flex-shrink-0 flex items-center justify-center shadow-[0_0_10px_rgba(126,34,206,0.5)]">
+<span class="material-symbols-outlined text-white text-[16px]" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<div class="flex-1 space-y-4">
+<div class="text-on-surface font-body-md text-body-md leading-relaxed">
+<p>Según los documentos analizados en la base de conocimientos, el incumplimiento de la norma ambiental conlleva las siguientes sanciones:</p>
+<ul class="list-disc pl-5 mt-2 space-y-1 text-on-surface-variant">
+<li>Multas económicas que oscilan entre 50 y 500 Unidades de Medida y Actualización (UMA) <span class="text-xs bg-surface border border-detail-brushed-silver/40 text-detail-brushed-silver px-1 rounded ml-1">[1]</span>.</li>
+<li>Suspensión temporal de las actividades operativas hasta la regularización de las emisiones <span class="text-xs bg-surface border border-detail-brushed-silver/40 text-detail-brushed-silver px-1 rounded ml-1">[2]</span>.</li>
+<li>En casos de reincidencia grave, la revocación definitiva de los permisos de operación comercial <span class="text-xs bg-surface border border-detail-brushed-silver/40 text-detail-brushed-silver px-1 rounded ml-1">[3]</span>.</li>
+</ul>
+</div>
+<!-- Source Citations Block -->
+<div class="mt-4 pt-4 border-t border-border-muted">
+<p class="font-label-caps text-[10px] text-detail-brushed-silver mb-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">library_books</span>
+                                        Fuentes Citadas
+                                    </p>
+<div class="flex flex-wrap gap-2">
+<div class="px-3 py-1.5 bg-surface border border-detail-brushed-silver/30 rounded text-xs font-body-sm text-on-surface-variant hover:border-accent-tech-blue/50 cursor-pointer transition-colors flex items-center gap-2">
+<span class="font-bold text-detail-brushed-silver">[1]</span> Gaceta_Oficial_Art_45.pdf
+                                        </div>
+<div class="px-3 py-1.5 bg-surface border border-detail-brushed-silver/30 rounded text-xs font-body-sm text-on-surface-variant hover:border-accent-tech-blue/50 cursor-pointer transition-colors flex items-center gap-2">
+<span class="font-bold text-detail-brushed-silver">[2]</span> Anexo_Regulatorio_Ambiental.docx
+                                        </div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Input Area -->
+<div class="p-4 border-t border-border-muted bg-surface-container-lowest">
+<div class="relative">
+<textarea class="w-full bg-surface border border-border-muted rounded-xl pl-4 pr-12 py-3 font-body-md text-on-surface resize-none focus:outline-none focus:border-accent-tech-blue focus:ring-1 focus:ring-accent-tech-blue placeholder-outline-variant transition-all" placeholder="Consultar normativas, extraer datos o resumir documentos..." rows="1"></textarea>
+<button class="absolute right-2 bottom-2 w-8 h-8 flex items-center justify-center bg-primary-royal text-white rounded-lg hover:bg-inverse-primary transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+<span class="material-symbols-outlined text-[18px]">send</span>
+</button>
+</div>
+<div class="flex justify-between items-center mt-2 px-1">
+<p class="font-label-caps text-[10px] text-outline-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">lock</span>
+                                Entorno Seguro y Aislado
+                            </p>
+<p class="font-label-caps text-[10px] text-outline-variant">Motor RAG Activo</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>
